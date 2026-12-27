@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Fiddlestickery</title>
+<meta name="description" content="Small games to play in your browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Unbounded:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#2a1f05);--ink:light-dark(#2a0f1e,#fff0c2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
+h1,h2{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.05;margin:0}
+header,main{max-width:1000px;margin:auto;padding:clamp(28px,6vw,64px) 16px 0}
+h1{font-size:clamp(29px,8.2vw,76px)}
+header p{margin:14px 0 0}
+main{display:grid;gap:20px;padding-top:32px;padding-bottom:48px}
+/* One .game link per game. --card is its background. */
+.game{display:block;position:relative;overflow:hidden;min-height:400px;padding:28px 24px;border-radius:28px;background:var(--card);color:#2a0f1e;text-decoration:none}
+.game h2{font-size:clamp(24px,5.5vw,44px)}
+.game p{margin:12px 0 0;max-width:34ch}
+.game svg{position:absolute;left:50%;top:212px;width:520px;margin-left:-260px;transition:transform .5s}
+.game:hover svg{transform:rotate(13.85deg)}
+.game:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+svg text{font:800 25px Unbounded,"Arial Black",sans-serif;text-anchor:middle;dominant-baseline:central}
+@media(prefers-reduced-motion:reduce){.game svg{transition:none}}
+</style></head><body>
+<header><h1>Fiddlestickery</h1><p>Small games to play in your browser.</p></header>
+<main>
+<a class="game" href="/Substitutely/" style="--card:#ffb0c4">
+<h2>Substitutely</h2><p>A famous poem, written in code. Turn the wheels, crack the cipher and name it. New poem every day.</p>
+<svg id="wheel" viewBox="-260 -260 520 520" aria-hidden="true"><circle r="258" fill="#2a0f1e"/><circle r="250" fill="#2a23c9"/><circle r="194" fill="#2a0f1e"/><circle r="190" fill="#fff"/><circle r="138" fill="#2a0f1e"/><circle r="134" fill="#d92b12"/></svg>
+</a>
+</main>
+<script>
+document.getElementById("wheel").insertAdjacentHTML("beforeend",[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l,i,a)=>
+  `<g transform="rotate(${i*360/26-60})"><text y="-221" fill="#fff">${l}</text><text y="-164" fill="#2a0f1e">${a[(i+9)%26]}</text></g>`).join(""));
+</script>
+</body></html>
